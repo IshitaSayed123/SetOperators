@@ -1,0 +1,239 @@
+Last login: Mon Feb  9 21:20:12 on ttys000
+tahirsyed@TAHIRs-MacBook-Pro ~ % mysqlsh
+MySQL Shell 8.0.32
+
+Copyright (c) 2016, 2023, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  JS > \sql
+Switching to SQL mode... Commands end with ;
+ MySQL  SQL > \connect root2localhost
+Creating a session to 'tahirsyed@root2localhost'
+Please provide the password for 'tahirsyed@root2localhost': 
+MySQL Error 2005: No such host is known 'root2localhost'
+ MySQL  SQL > \connect root@localhost
+Creating a session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 16 (X protocol)
+Server version: 8.0.32 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:33060+ ssl  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| 82r                |
+| batch82r           |
+| constraints        |
+| day2task2          |
+| db1                |
+| dcl                |
+| demo               |
+| Dramas             |
+| info               |
+| information_schema |
+| jaha               |
+| joins              |
+| keys_82r           |
+| keys_practice      |
+| mysql              |
+| performance_schema |
+| practice           |
+| shows              |
+| sys                |
+| task               |
++--------------------+
+20 rows in set (0.0028 sec)
+ MySQL  localhost:33060+ ssl  SQL > create database setoperators;
+Query OK, 1 row affected (0.0166 sec)
+ MySQL  localhost:33060+ ssl  SQL > use setoperators;
+Default schema set to `setoperators`.
+Fetching global names, object names from `setoperators` for auto-completion... Press ^C to stop.
+ MySQL  localhost:33060+ ssl  setoperators  SQL > create table restaurant1
+                                               -> (item_name varchar(40),
+                                               -> ^C
+ MySQL  localhost:33060+ ssl  setoperators  SQL > ;
+ERROR: 1065: Query was empty
+ MySQL  localhost:33060+ ssl  setoperators  SQL > create table restaurant1
+                                               -> (item_name varchar(40),
+                                               -> price int);
+Query OK, 0 rows affected (0.0406 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > create table restaurant2
+                                               -> (food_item varchar(40),
+                                               -> prices int);
+Query OK, 0 rows affected (0.0093 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select * from restaurant1 
+                                               -> union
+                                               -> ^C
+ MySQL  localhost:33060+ ssl  setoperators  SQL > ;
+ERROR: 1065: Query was empty
+ MySQL  localhost:33060+ ssl  setoperators  SQL > insert into restaurant1 values
+
+                                               -> ("chiken_biryani",400),
+                                               -> ("fried_biryani",500),
+                                               -> ("dum_biryani",400),
+                                               -> ("veg_biryani",300);
+Query OK, 4 rows affected (0.0086 sec)
+
+Records: 4  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  setoperators  SQL > insert into restaurant2 values ("chiken_biryani",500), ("fried_biryani",500), ("veg_biryani",300),("panner_biryani" 400),("kaju_biryani",500);
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '400),("kaju_biryani",500)' at line 1
+ MySQL  localhost:33060+ ssl  setoperators  SQL > insert into restaurant2 values ("chiken_biryani",500), ("fried_biryani",500), ("veg_biryani",300),("panner_biryani" 400),("kaju_biryani",500);
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '400),("kaju_biryani",500)' at line 1
+ MySQL  localhost:33060+ ssl  setoperators  SQL > insert into restaurant2 values
+
+                                               -> ("chicken_biryani",500),
+                                               -> ("veg_biryani",300),
+                                               -> ("panner_biryani",500);
+Query OK, 3 rows affected (0.0026 sec)
+
+Records: 3  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select*from restaurant1;
++----------------+-------+
+| item_name      | price |
++----------------+-------+
+| chiken_biryani |   400 |
+| fried_biryani  |   500 |
+| dum_biryani    |   400 |
+| veg_biryani    |   300 |
++----------------+-------+
+4 rows in set (0.0016 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select*from restaurant2;
++-----------------+--------+
+| food_item       | prices |
++-----------------+--------+
+| chicken_biryani |    500 |
+| veg_biryani     |    300 |
+| panner_biryani  |    500 |
++-----------------+--------+
+3 rows in set (0.0005 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select*from restaurant1
+                                               -> union
+                                               -> select*from restaurant2;
++-----------------+-------+
+| item_name       | price |
++-----------------+-------+
+| chiken_biryani  |   400 |
+| fried_biryani   |   500 |
+| dum_biryani     |   400 |
+| veg_biryani     |   300 |
+| chicken_biryani |   500 |
+| panner_biryani  |   500 |
++-----------------+-------+
+6 rows in set (0.0024 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select*from restaurant1
+                                               -> union all
+                                               -> select*from restaurant2;
++-----------------+-------+
+| item_name       | price |
++-----------------+-------+
+| chiken_biryani  |   400 |
+| fried_biryani   |   500 |
+| dum_biryani     |   400 |
+| veg_biryani     |   300 |
+| chicken_biryani |   500 |
+| veg_biryani     |   300 |
+| panner_biryani  |   500 |
++-----------------+-------+
+7 rows in set (0.0005 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select*from restaurant1
+                                               -> intersect
+                                               -> select*from restaurant2;
++-------------+-------+
+| item_name   | price |
++-------------+-------+
+| veg_biryani |   300 |
++-------------+-------+
+1 row in set (0.0006 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select*from restaurant1 except select*from restaurant2;
++----------------+-------+
+| item_name      | price |
++----------------+-------+
+| chiken_biryani |   400 |
+| fried_biryani  |   500 |
+| dum_biryani    |   400 |
++----------------+-------+
+3 rows in set (0.0005 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select item_name,price from restaurant1
+                                               -> union
+                                               -> select food_item,prices from restaurant2;
++-----------------+-------+
+| item_name       | price |
++-----------------+-------+
+| chiken_biryani  |   400 |
+| fried_biryani   |   500 |
+| dum_biryani     |   400 |
+| veg_biryani     |   300 |
+| chicken_biryani |   500 |
+| panner_biryani  |   500 |
++-----------------+-------+
+6 rows in set (0.0005 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select item_name,price from restaurant1 union all select food_item,prices from restaurant2;
++-----------------+-------+
+| item_name       | price |
++-----------------+-------+
+| chiken_biryani  |   400 |
+| fried_biryani   |   500 |
+| dum_biryani     |   400 |
+| veg_biryani     |   300 |
+| chicken_biryani |   500 |
+| veg_biryani     |   300 |
+| panner_biryani  |   500 |
++-----------------+-------+
+7 rows in set (0.0005 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select item_name,price from restaurant1 intersect select food_item,prices from restaurant2;
++-------------+-------+
+| item_name   | price |
++-------------+-------+
+| veg_biryani |   300 |
++-------------+-------+
+1 row in set (0.0005 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select item_name,price from restaurant1 except select food_item,prices from restaurant2;
++----------------+-------+
+| item_name      | price |
++----------------+-------+
+| chiken_biryani |   400 |
+| fried_biryani  |   500 |
+| dum_biryani    |   400 |
++----------------+-------+
+3 rows in set (0.0005 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select item_name,price from restaurant2 except select food_item,prices from restaurant1;
+ERROR: 1054: Unknown column 'item_name' in 'field list'
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select*from restaurant2 except select*from restaurant1;
++-----------------+--------+
+| food_item       | prices |
++-----------------+--------+
+| chicken_biryani |    500 |
+| panner_biryani  |    500 |
++-----------------+--------+
+2 rows in set (0.0005 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select*from restaurant1 union all  select*from restaurant2;
++-----------------+-------+
+| item_name       | price |
++-----------------+-------+
+| chiken_biryani  |   400 |
+| fried_biryani   |   500 |
+| dum_biryani     |   400 |
+| veg_biryani     |   300 |
+| chicken_biryani |   500 |
+| veg_biryani     |   300 |
+| panner_biryani  |   500 |
++-----------------+-------+
+7 rows in set (0.0020 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select*from restaurant2 except select*from restaurant1;
++-----------------+--------+
+| food_item       | prices |
++-----------------+--------+
+| chicken_biryani |    500 |
+| panner_biryani  |    500 |
++-----------------+--------+
+2 rows in set (0.0005 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > select *from restaurant1 intersect select*from restaurant2;
++-------------+-------+
+| item_name   | price |
++-------------+-------+
+| veg_biryani |   300 |
++-------------+-------+
+1 row in set (0.0005 sec)
+ MySQL  localhost:33060+ ssl  setoperators  SQL > 
